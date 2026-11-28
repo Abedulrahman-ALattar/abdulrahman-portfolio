@@ -1,6 +1,7 @@
-import { ArrowRight, Briefcase, FileText, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, Mail, MapPin, Sparkles } from 'lucide-react';
 import { CONTACT, PROFILE } from '../data/portfolio.js';
-import { focusRing, pill, primaryButton, secondaryButton } from '../ui.js';
+import { focusRing, primaryButton, secondaryButton } from '../ui.js';
+import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx';
 
 export default function Hero() {
   return (
@@ -28,21 +29,16 @@ export default function Hero() {
             <Mail className="h-4 w-4" />
             Contact Me
           </a>
-          <a
-            href={CONTACT.resumeUrl}
-            download="Abdulrahman_Elattar_CV.docx"
-            className={secondaryButton}
-          >
-            <FileText className="h-4 w-4 text-cyan-400" />
-            Download CV
+          <a href="#projects" className={secondaryButton}>
+            View Projects
+            <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </div>
 
       {/* Developer highlight card */}
-      <div className="group relative w-full max-w-sm">
-        <div className="absolute -inset-1 rounded-3xl bg-linear-to-r from-cyan-500 to-indigo-500 opacity-30 blur transition duration-500 group-hover:opacity-60"></div>
-        <div className="relative space-y-5 rounded-3xl border border-slate-800 bg-slate-900/85 p-6 shadow-2xl backdrop-blur">
+      <div className="w-full max-w-sm">
+        <div className="space-y-5 rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-xl shadow-slate-950/30">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-400 to-indigo-500 text-lg font-extrabold text-slate-950">
               {PROFILE.initials}
@@ -74,21 +70,44 @@ export default function Hero() {
 
           <div className="flex flex-wrap gap-2">
             {PROFILE.stack.map((tech) => (
-              <span key={tech} className={`${pill} border-slate-700 bg-slate-950/60 text-cyan-300`}>
+              <span
+                key={tech}
+                className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-300"
+              >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs">
             <span className="text-slate-400">Open to remote &amp; on-site</span>
-            <a
-              href="#contact"
-              className={`inline-flex items-center gap-1 rounded font-semibold text-cyan-400 transition-colors hover:text-cyan-300 ${focusRing}`}
-            >
-              Let&apos;s talk
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex items-center gap-3">
+              <a
+                href={CONTACT.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className={`rounded text-slate-400 transition-colors hover:text-cyan-400 ${focusRing}`}
+              >
+                <GithubIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={CONTACT.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className={`rounded text-slate-400 transition-colors hover:text-cyan-400 ${focusRing}`}
+              >
+                <LinkedinIcon className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className={`inline-flex items-center gap-1 rounded font-semibold text-cyan-400 transition-colors hover:text-cyan-300 ${focusRing}`}
+              >
+                Let&apos;s talk
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
