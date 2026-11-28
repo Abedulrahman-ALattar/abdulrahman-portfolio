@@ -40,9 +40,9 @@ export const translations = {
       eyebrow: 'About Me',
       heading: 'Driven by clean code and immersive digital experiences',
       paragraphOne:
-        'I am a dedicated Front-End Software Engineer based in Gaza, Palestine, with a strong foundation in modern front-end architectures. My journey is fueled by a desire to transform complex requirements into clean, scalable, and intuitive user interfaces.',
+        'Front-End Software Engineer with a strong foundation in modern front-end architectures, focused on transforming complex requirements into clean, responsive, and user-centered web applications.',
       paragraphTwo:
-        'My academic background is in Software Engineering at Al-Azhar University – Gaza. Whether working with React, JavaScript (ES6+), Tailwind CSS, Vite, REST APIs, or Git/GitHub workflows, I prioritize performance, accessibility, and high-quality design standards.',
+        'Experienced with React, JavaScript (ES6+), Tailwind CSS, Vite, REST APIs, and Git/GitHub workflows, with a strong emphasis on performance and accessibility.',
       frontEndTitle: 'Front-End',
       frontEndDescription: 'Responsive web apps, design systems, and REST API integrations.',
       educationTitle: 'Education',
@@ -104,7 +104,6 @@ export const translations = {
         'Have a project in mind, a question, or just want to connect? Drop a message or reach out through my social channels.',
       downloadCv: 'Download my CV',
       emailAria: 'Open Gmail compose and copy my email address',
-      mailtoAria: 'Open my email address in your mail app',
       copied: 'Copied!',
       form: {
         nameLabel: 'Your Name',
@@ -164,9 +163,9 @@ export const translations = {
       eyebrow: 'نبذة عنّي',
       heading: 'شغف بالكود النظيف وتجارب رقمية مميزة',
       paragraphOne:
-        'أنا مهندس برمجيات واجهات أمامية مقيم في غزة، فلسطين، لدي أساس متين في معماريات الواجهات الأمامية الحديثة. يدفعني شغفي لتحويل المتطلبات المعقدة إلى واجهات مستخدم نظيفة وقابلة للتوسع وسهلة الاستخدام.',
+        'مهندس برمجيات واجهات أمامية لديه أساس متين في معماريات الواجهات الأمامية الحديثة، ويركّز على تحويل المتطلبات المعقدة إلى تطبيقات ويب نظيفة ومتجاوبة تتمحور حول المستخدم.',
       paragraphTwo:
-        'خلفيتي الأكاديمية في هندسة البرمجيات من الجامعة الأزهرية – غزة. سواء العمل مع React أو JavaScript (ES6+) أو Tailwind CSS أو Vite أو واجهات REST أو سير عمل Git/GitHub، أهتم بالأداء وإمكانية الوصول ومعايير التصميم عالية الجودة.',
+        'خبرة في React و JavaScript (ES6+) و Tailwind CSS و Vite وواجهات REST وسير عمل Git/GitHub، مع اهتمام قوي بالأداء وإمكانية الوصول.',
       frontEndTitle: 'الواجهات الأمامية',
       frontEndDescription: 'تطبيقات ويب متجاوبة، وأنظمة تصميم، وربط بواجهات REST.',
       educationTitle: 'التعليم',
@@ -228,7 +227,6 @@ export const translations = {
         'لديك مشروع في ذهنك، أو سؤال، أو تريد التواصل فقط؟ أرسل رسالة أو تواصل عبر قنواتي الاجتماعية.',
       downloadCv: 'حمّل سيرتي الذاتية',
       emailAria: 'فتح Gmail لإنشاء رسالة ونسخ بريدي الإلكتروني',
-      mailtoAria: 'فتح بريدي الإلكتروني في تطبيق البريد',
       copied: 'تم النسخ!',
       form: {
         nameLabel: 'اسمك',

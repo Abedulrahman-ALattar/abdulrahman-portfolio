@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ExternalLink, FileText, Mail } from 'lucide-react';
+import { Check, FileText, Mail } from 'lucide-react';
 import { CONTACT } from '../data/portfolio.js';
 import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing, iconButton } from '../ui.js';
@@ -90,14 +90,6 @@ export default function Contact() {
               >
                 {copied ? t('contact.copied') : '\u00a0'}
               </span>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                aria-label={t('contact.mailtoAria')}
-                title={t('contact.mailtoAria')}
-                className={`${iconButton} shrink-0`}
-              >
-                <ExternalLink aria-hidden="true" className="h-4 w-4" />
-              </a>
             </div>
             <a
               href={CONTACT.resumeUrl}
