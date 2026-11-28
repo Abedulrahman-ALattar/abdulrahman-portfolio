@@ -93,7 +93,7 @@ export default function Contact() {
             </div>
             <a
               href={CONTACT.resumeUrl}
-              download="Abdulrahman_Elattar_CV.docx"
+              download="Abdulrahman_Elattar_CV.pdf"
               className={`flex items-center gap-3 rounded-lg text-slate-300 transition-colors hover:text-cyan-400 ${focusRing}`}
             >
               <div className={iconButton}>

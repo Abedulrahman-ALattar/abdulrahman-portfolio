@@ -83,7 +83,7 @@ export default function Navbar() {
           </button>
           <a
             href={CONTACT.resumeUrl}
-            download="Abdulrahman_Elattar_CV.docx"
+            download="Abdulrahman_Elattar_CV.pdf"
             className={`flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-cyan-400 transition-all hover:bg-cyan-500/20 ${focusRing}`}
           >
             <Download className="h-4 w-4" />
@@ -132,7 +132,7 @@ export default function Navbar() {
           </button>
           <a
             href={CONTACT.resumeUrl}
-            download="Abdulrahman_Elattar_CV.docx"
+            download="Abdulrahman_Elattar_CV.pdf"
             onClick={closeMobileMenu}
             className={`flex items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-slate-950 ${focusRing}`}
           >
