@@ -38,13 +38,15 @@ export default function ProjectCard({ project }) {
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             {project.logo && (
-              <img
-                src={project.logo}
-                alt={`${project.title} ${t('projects.logoAlt')}`}
-                loading="lazy"
-                decoding="async"
-                className="h-7 w-7 shrink-0 rounded-md object-contain"
-              />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-700/80 bg-slate-950/80 p-1">
+                <img
+                  src={project.logo}
+                  alt={`${project.title} ${t('projects.logoAlt')}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
+              </div>
             )}
             <h3 className="text-2xl font-bold text-slate-100 transition-colors group-hover:text-cyan-400">
               {project.liveUrl ? (
@@ -56,9 +58,9 @@ export default function ProjectCard({ project }) {
                 >
                   {project.title}
                   <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-5 w-5 shrink-0 text-cyan-400 rtl:rotate-180"
-                />
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-cyan-400 rtl:rotate-180"
+                  />
                 </a>
               ) : (
                 project.title

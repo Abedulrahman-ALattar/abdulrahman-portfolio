@@ -55,18 +55,18 @@ export const translations = {
       groups: {
         core: {
           title: 'Core Front-End',
-          description: 'The foundation behind every interface I build.',
-          skills: ['React', 'JavaScript (ES6+)', 'REST APIs', 'HTML5', 'CSS3'],
+          description: 'The foundation behind every interface I build — semantic markup, modern JavaScript, and React components.',
+          skills: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
         },
         styling: {
           title: 'Styling & UI',
-          description: 'Design systems and pixel-perfect responsive layouts.',
-          skills: ['Tailwind CSS', 'Responsive Design', 'Figma', 'Accessibility'],
+          description: 'Accessible, pixel-perfect interfaces shaped by thoughtful design systems and responsive layouts.',
+          skills: ['Tailwind CSS', 'Responsive Design', 'Accessibility', 'Figma'],
         },
         workflow: {
           title: 'Tools & Workflow',
-          description: 'Shipping clean code with a reliable developer workflow.',
-          skills: ['Vite', 'Git & GitHub', 'VS Code', 'Oxlint'],
+          description: 'Building, integrating, and shipping clean code with a reliable developer workflow.',
+          skills: ['Vite', 'REST APIs', 'Git & GitHub', 'VS Code', 'Oxlint'],
         },
       },
     },
@@ -86,7 +86,7 @@ export const translations = {
           type: 'Web App · Dashboard',
           role: 'Front-End Developer',
           description:
-            'A responsive, Arabic-first (RTL) coworking space booking platform and admin dashboard built at TAQAT Academy, featuring real-time slot reservations and role-based management.',
+            'A responsive, Arabic-first (RTL) coworking space booking platform and admin dashboard, featuring real-time slot reservations and role-based management.',
         },
         'interactive-web-apps': {
           title: 'Interactive Web Applications',
@@ -178,18 +178,18 @@ export const translations = {
       groups: {
         core: {
           title: 'أساسيات الواجهات الأمامية',
-          description: 'الأساس الذي أبني عليه كل واجهة.',
-          skills: ['React', 'JavaScript (ES6+)', 'واجهات REST', 'HTML5', 'CSS3'],
+          description: 'الأساس الذي أبني عليه كل واجهة: ترميز دلالي، وJavaScript حديث، ومكوّنات React.',
+          skills: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
         },
         styling: {
           title: 'التصميم والواجهات',
-          description: 'أنظمة تصميم وتخطيطات متجاوبة دقيقة.',
-          skills: ['Tailwind CSS', 'تصميم متجاوب', 'Figma', 'إمكانية الوصول'],
+          description: 'واجهات دقيقة وسهلة الوصول، صُممت بأنظمة تصميم مدروسة وتخطيطات متجاوبة.',
+          skills: ['Tailwind CSS', 'تصميم متجاوب', 'إمكانية الوصول', 'Figma'],
         },
         workflow: {
           title: 'الأدوات وسير العمل',
-          description: 'تسليم كود نظيف بسير عمل موثوق.',
-          skills: ['Vite', 'Git و GitHub', 'VS Code', 'Oxlint'],
+          description: 'أبني وأربط وأسلّم كودًا نظيفًا بسير عمل موثوق.',
+          skills: ['Vite', 'واجهات REST', 'Git و GitHub', 'VS Code', 'Oxlint'],
         },
       },
     },
@@ -209,7 +209,7 @@ export const translations = {
           type: 'تطبيق ويب · لوحة تحكم',
           role: 'مطوّر واجهات أمامية',
           description:
-            'منصة لحجز مساحات العمل المشترك، متجاوبة وتدعم العربية أولًا (RTL)، مع لوحة تحكم إدارية بُنيت في أكاديمية تقاطع، وتتميز بحجوزات فورية في الوقت الفعلي وإدارة قائمة على الأدوار.',
+            'منصة لحجز مساحات العمل المشترك، متجاوبة وتدعم العربية أولًا (RTL)، مع لوحة تحكم إدارية، وتتميز بحجوزات فورية في الوقت الفعلي وإدارة قائمة على الأدوار.',
         },
         'interactive-web-apps': {
           title: 'تطبيقات ويب تفاعلية',

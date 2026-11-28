@@ -29,26 +29,26 @@ export const SKILL_GROUPS = [
   {
     id: 'core',
     title: 'Core Front-End',
-    description: 'The foundation behind every interface I build.',
+    description: 'The foundation behind every interface I build — semantic markup, modern JavaScript, and React components.',
     icon: 'code',
     accent: 'cyan',
-    skills: ['React', 'JavaScript (ES6+)', 'REST APIs', 'HTML5', 'CSS3'],
+    skills: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
   },
   {
     id: 'styling',
     title: 'Styling & UI',
-    description: 'Design systems and pixel-perfect responsive layouts.',
+    description: 'Accessible, pixel-perfect interfaces shaped by thoughtful design systems and responsive layouts.',
     icon: 'palette',
     accent: 'indigo',
-    skills: ['Tailwind CSS', 'Responsive Design', 'Figma', 'Accessibility'],
+    skills: ['Tailwind CSS', 'Responsive Design', 'Accessibility', 'Figma'],
   },
   {
     id: 'workflow',
     title: 'Tools & Workflow',
-    description: 'Shipping clean code with a reliable developer workflow.',
+    description: 'Building, integrating, and shipping clean code with a reliable developer workflow.',
     icon: 'terminal',
     accent: 'purple',
-    skills: ['Vite', 'Git & GitHub', 'VS Code', 'Oxlint'],
+    skills: ['Vite', 'REST APIs', 'Git & GitHub', 'VS Code', 'Oxlint'],
   },
 ];
 
@@ -59,11 +59,11 @@ export const PROJECTS = [
     type: 'Web App · Dashboard',
     role: 'Front-End Developer',
     description:
-      'A responsive, Arabic-first (RTL) coworking space booking platform and admin dashboard built at TAQAT Academy, featuring real-time slot reservations and role-based management.',
+      'A responsive, Arabic-first (RTL) coworking space booking platform and admin dashboard, featuring real-time slot reservations and role-based management.',
     stack: ['React', 'Tailwind CSS', 'Vite', 'REST API'],
     liveUrl: 'https://masahati.apps.taqat.academy',
-    // No public Masahati repository yet — link to the GitHub profile for now.
-    githubUrl: 'https://github.com/Abdalrhman-Attar',
+    // No repository action on this card — Live Demo is the single CTA.
+    githubUrl: null,
     image: '/masahati-preview.png',
     logo: '/masahati-logo.png',
   },
