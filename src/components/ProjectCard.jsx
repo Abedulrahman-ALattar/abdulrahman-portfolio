@@ -1,15 +1,18 @@
 import { ArrowUpRight, ExternalLink, Image as ImageIcon } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing, pill, smallPrimaryLink, smallSecondaryLink } from '../ui.js';
 import { GithubIcon } from './BrandIcons.jsx';
 
 export default function ProjectCard({ project }) {
+  const { t } = useLanguage();
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 transition-all duration-300 hover:border-cyan-500/40">
       <div className="relative aspect-video overflow-hidden bg-slate-950">
         {project.image ? (
           <img
             src={project.image}
-            alt={`${project.title} screenshot`}
+            alt={`${project.title} ${t('projects.screenshotAlt')}`}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
@@ -17,7 +20,7 @@ export default function ProjectCard({ project }) {
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
             <ImageIcon aria-hidden="true" className="h-8 w-8 text-slate-500" />
-            <span className="text-xs font-medium">Screenshot coming soon</span>
+            <span className="text-xs font-medium">{t('projects.screenshotComingSoon')}</span>
           </div>
         )}
         <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
@@ -29,36 +32,39 @@ export default function ProjectCard({ project }) {
             {project.type}
           </span>
         </div>
-        {project.logo && (
-          <div className="absolute bottom-4 left-4 rounded-2xl border border-slate-700 bg-slate-950/80 p-2 shadow-lg backdrop-blur">
-            <img
-              src={project.logo}
-              alt={`${project.title} logo`}
-              loading="lazy"
-              decoding="async"
-              className="h-10 w-10 object-contain"
-            />
-          </div>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-6 p-6 md:p-7">
         <div className="space-y-3">
-          <h3 className="text-2xl font-bold text-slate-100 transition-colors group-hover:text-cyan-400">
-            {project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded ${focusRing}`}
-              >
-                {project.title}
-                <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-cyan-400" />
-              </a>
-            ) : (
-              project.title
+          <div className="flex items-center gap-3">
+            {project.logo && (
+              <img
+                src={project.logo}
+                alt={`${project.title} ${t('projects.logoAlt')}`}
+                loading="lazy"
+                decoding="async"
+                className="h-7 w-7 shrink-0 rounded-md object-contain"
+              />
             )}
-          </h3>
+            <h3 className="text-2xl font-bold text-slate-100 transition-colors group-hover:text-cyan-400">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 rounded ${focusRing}`}
+                >
+                  {project.title}
+                  <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-cyan-400 rtl:rotate-180"
+                />
+                </a>
+              ) : (
+                project.title
+              )}
+            </h3>
+          </div>
           <p className="text-sm leading-relaxed text-slate-400">{project.description}</p>
         </div>
 
@@ -77,7 +83,7 @@ export default function ProjectCard({ project }) {
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={smallPrimaryLink}>
                 <ExternalLink className="h-4 w-4" />
-                Live Demo
+                {t('projects.liveDemo')}
               </a>
             )}
             {project.githubUrl && (
@@ -88,11 +94,11 @@ export default function ProjectCard({ project }) {
                 className={smallSecondaryLink}
               >
                 <GithubIcon className="h-4 w-4" />
-                GitHub
+                {t('projects.gitHub')}
               </a>
             )}
             {!project.liveUrl && !project.githubUrl && (
-              <span className="text-sm text-slate-400">Links coming soon</span>
+              <span className="text-sm text-slate-400">{t('projects.linksComingSoon')}</span>
             )}
           </div>
         </div>

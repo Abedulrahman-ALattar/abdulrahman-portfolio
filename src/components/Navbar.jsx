@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Menu, Terminal, X } from 'lucide-react';
+import { Download, Languages, Menu, Terminal, X } from 'lucide-react';
 import { CONTACT } from '../data/portfolio.js';
+import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing, navLink } from '../ui.js';
 
 const NAV_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#about', key: 'nav.about' },
+  { href: '#skills', key: 'nav.skills' },
+  { href: '#projects', key: 'nav.projects' },
+  { href: '#contact', key: 'nav.contact' },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navRef = useRef(null);
   const toggleRef = useRef(null);
+  const { language, toggleLanguage, t } = useLanguage();
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -67,16 +69,25 @@ export default function Navbar() {
         <div className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} className={navLink}>
-              {link.label}
+              {t(link.key)}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            aria-label={t('nav.languageLabel')}
+            className={`flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/60 px-2.5 py-2 text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-400 ${focusRing}`}
+          >
+            <Languages className="h-4 w-4" />
+            <span>{language === 'en' ? 'العربية' : 'EN'}</span>
+          </button>
           <a
             href={CONTACT.resumeUrl}
             download="Abdulrahman_Elattar_CV.docx"
             className={`flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-cyan-400 transition-all hover:bg-cyan-500/20 ${focusRing}`}
           >
             <Download className="h-4 w-4" />
-            <span>Resume</span>
+            <span>{t('nav.resume')}</span>
           </a>
         </div>
 
@@ -85,7 +96,7 @@ export default function Navbar() {
           ref={toggleRef}
           type="button"
           onClick={() => setMobileMenuOpen((open) => !open)}
-          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-menu"
           className={`cursor-pointer rounded-md text-slate-300 hover:text-white md:hidden ${focusRing}`}
@@ -107,9 +118,18 @@ export default function Navbar() {
               onClick={closeMobileMenu}
               className={`rounded-md text-slate-300 hover:text-cyan-400 ${focusRing}`}
             >
-              {link.label}
+              {t(link.key)}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            aria-label={t('nav.languageLabel')}
+            className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-2 font-semibold text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-400 ${focusRing}`}
+          >
+            <Languages className="h-4 w-4" />
+            <span>{language === 'en' ? 'العربية' : 'EN'}</span>
+          </button>
           <a
             href={CONTACT.resumeUrl}
             download="Abdulrahman_Elattar_CV.docx"
@@ -117,7 +137,7 @@ export default function Navbar() {
             className={`flex items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-slate-950 ${focusRing}`}
           >
             <Download className="h-4 w-4" />
-            <span>Resume</span>
+            <span>{t('nav.resume')}</span>
           </a>
         </div>
       )}

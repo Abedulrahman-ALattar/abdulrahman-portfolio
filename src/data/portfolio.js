@@ -5,6 +5,9 @@
 
 export const CONTACT = {
   email: 'abed10102000r@gmail.com',
+  // Primary email action: open a prefilled Gmail compose in a new tab.
+  gmailComposeUrl:
+    'https://mail.google.com/mail/?view=cm&fs=1&to=abed10102000r@gmail.com',
   github: 'https://github.com/Abdalrhman-Attar',
   linkedin: 'https://www.linkedin.com/in/abdulrahman-elattar-23b562240/',
   // Real CV: public/Abdulrahman_Elattar_CV.docx — served at /Abdulrahman_Elattar_CV.docx.

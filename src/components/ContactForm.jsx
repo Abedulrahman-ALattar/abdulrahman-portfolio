@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import { CONTACT } from '../data/portfolio.js';
+import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing } from '../ui.js';
 
 // ---------------------------------------------------------------------------
@@ -15,6 +16,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMPTY_FORM = { name: '', email: '', message: '' };
 
 export default function ContactForm() {
+  const { t } = useLanguage();
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
@@ -51,13 +53,13 @@ export default function ContactForm() {
   const validateForm = () => {
     const nextErrors = {};
     if (form.name.trim().length < 2) {
-      nextErrors.name = 'Please enter your name (at least 2 characters).';
+      nextErrors.name = t('contact.form.nameError');
     }
     if (!EMAIL_PATTERN.test(form.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
+      nextErrors.email = t('contact.form.emailError');
     }
     if (form.message.trim().length < 10) {
-      nextErrors.message = 'Please write a message of at least 10 characters.';
+      nextErrors.message = t('contact.form.messageError');
     }
     return nextErrors;
   };
@@ -101,9 +103,7 @@ export default function ContactForm() {
       setErrors({});
       setStatus('success');
     } catch {
-      setSubmitError(
-        "Your message couldn't be sent. Please try again, or email me directly at:",
-      );
+      setSubmitError(t('contact.form.errorText'));
       setStatus('error');
     }
   };
@@ -123,11 +123,10 @@ export default function ContactForm() {
       >
         <CheckCircle2 aria-hidden="true" className="h-12 w-12 text-cyan-400" />
         <h3 ref={confirmationRef} tabIndex={-1} className="text-xl font-bold focus:outline-none">
-          Message sent!
+          {t('contact.form.successTitle')}
         </h3>
         <p className="text-sm text-slate-400">
-          Thanks{submittedName ? `, ${submittedName}` : ''} — your message is on its way.
-          I&apos;ll get back to you soon.
+          {t('contact.form.successText', { name: submittedName ? `, ${submittedName}` : '' })}
         </p>
         <button
           type="button"
@@ -137,7 +136,7 @@ export default function ContactForm() {
           }}
           className={`cursor-pointer rounded text-sm font-semibold text-cyan-400 transition-colors hover:text-cyan-300 ${focusRing}`}
         >
-          Send another message
+          {t('contact.form.sendAnother')}
         </button>
       </div>
     );
@@ -149,7 +148,7 @@ export default function ContactForm() {
     <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
       <div className="space-y-2">
         <label htmlFor="name" className="text-sm font-medium text-slate-300">
-          Your Name
+          {t('contact.form.nameLabel')}
         </label>
         <input
           ref={nameRef}
@@ -162,7 +161,7 @@ export default function ContactForm() {
           onChange={handleChange}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? 'name-error' : undefined}
-          placeholder="Your name"
+          placeholder={t('contact.form.namePlaceholder')}
           className={inputClass(errors.name)}
         />
         {errors.name && (
@@ -173,7 +172,7 @@ export default function ContactForm() {
       </div>
       <div className="space-y-2">
         <label htmlFor="email" className="text-sm font-medium text-slate-300">
-          Your Email
+          {t('contact.form.emailLabel')}
         </label>
         <input
           ref={emailRef}
@@ -186,7 +185,7 @@ export default function ContactForm() {
           onChange={handleChange}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? 'email-error' : undefined}
-          placeholder="Your email address"
+          placeholder={t('contact.form.emailPlaceholder')}
           className={inputClass(errors.email)}
         />
         {errors.email && (
@@ -197,7 +196,7 @@ export default function ContactForm() {
       </div>
       <div className="space-y-2">
         <label htmlFor="message" className="text-sm font-medium text-slate-300">
-          Message
+          {t('contact.form.messageLabel')}
         </label>
         <textarea
           ref={messageRef}
@@ -209,7 +208,7 @@ export default function ContactForm() {
           onChange={handleChange}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'message-error' : undefined}
-          placeholder="Tell me about your project..."
+          placeholder={t('contact.form.messagePlaceholder')}
           className={`${inputClass(errors.message)} resize-none`}
         ></textarea>
         {errors.message && (
@@ -245,18 +244,16 @@ export default function ContactForm() {
         {isSending ? (
           <>
             <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" />
-            Sending...
+            {t('contact.form.sending')}
           </>
         ) : (
           <>
             <Send aria-hidden="true" className="h-4 w-4" />
-            Send Message
+            {t('contact.form.submit')}
           </>
         )}
       </button>
-      <p className="text-center text-xs text-slate-400">
-        Messages are sent directly to my inbox — no email app needed.
-      </p>
+      <p className="text-center text-xs text-slate-400">{t('contact.form.helper')}</p>
     </form>
   );
 }
