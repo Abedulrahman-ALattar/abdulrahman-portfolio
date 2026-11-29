@@ -93,9 +93,9 @@ export default function Hero() {
 
       {/* Developer highlight card */}
       <div className="w-full max-w-sm">
-        <div className="space-y-5 rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-xl shadow-slate-950/30">
+        <div className="space-y-6 rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-xl shadow-slate-950/30">
           <div
-            className="orbit-scene relative mx-auto flex h-[180px] w-[180px] items-center justify-center"
+            className="orbit-scene relative mx-auto flex h-[196px] w-[196px] items-center justify-center"
             role="group"
             aria-label={t('hero.orbit.label')}
           >
@@ -104,7 +104,7 @@ export default function Hero() {
               className="absolute inset-1.5 rounded-full border border-dashed border-cyan-400/25 bg-[radial-gradient(circle,rgba(34,211,238,0.06),transparent_70%)]"
             ></div>
 
-            <div className="orbit-rotor absolute inset-0">
+            <div className="orbit-rotor absolute inset-0 z-20">
               {orbitProjects.map((project, index) => {
                 const fullName = t(`projects.items.${project.id}.title`);
                 const name = shortProjectName(fullName);
@@ -120,16 +120,11 @@ export default function Hero() {
                       href={`#project-${project.id}`}
                       onClick={(event) => goToProject(event, project.id)}
                       aria-label={t('hero.orbit.project', { name })}
-                      className={`orbit-node group/node relative inline-flex max-w-32 items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/95 px-2 py-1 text-[11px] font-semibold text-slate-200 shadow-lg shadow-cyan-500/20 backdrop-blur transition-colors hover:border-cyan-300 hover:text-cyan-100 ${focusRing}`}
+                      title={fullName}
+                      className={`orbit-node relative inline-flex max-w-32 items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/95 px-2 py-1 text-[11px] font-semibold text-slate-200 shadow-lg shadow-cyan-500/20 backdrop-blur transition-colors hover:border-cyan-300 hover:text-cyan-100 ${focusRing}`}
                     >
                       <OrbitLogo project={project} />
                       <span className="truncate">{name}</span>
-                      <span
-                        role="tooltip"
-                        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-40 -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] font-medium text-slate-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover/node:opacity-100 group-focus/node:opacity-100"
-                      >
-                        {fullName}
-                      </span>
                     </a>
                   </div>
                 );
