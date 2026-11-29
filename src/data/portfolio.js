@@ -68,6 +68,20 @@ export const PROJECTS = [
     logo: '/masahati-logo.png',
   },
   {
+    id: 'flavordash',
+    title: 'FlavorDash — Digital Restaurant Menu & Ordering App',
+    type: 'Web App · Ordering',
+    role: 'Front-End Developer',
+    description:
+      'Interactive bilingual (EN/AR & RTL) digital restaurant menu and shopping cart web application featuring custom SVG food illustrations, real-time search and dietary/spice filters, a stateful cart reducer with promo codes (`DASH10`, `FREESHIP`), per-item customization notes, order history with one-click reorder, and `localStorage` persistence.',
+    stack: ['React', 'Tailwind CSS', 'Vite', 'JavaScript (ES6+)', 'RTL / i18n', 'LocalStorage'],
+    // Repository link points to the public profile; no live demo URL is published yet.
+    liveUrl: null,
+    githubUrl: 'https://github.com/Abdalrhman-Attar',
+    image: '/flavordash-preview.svg',
+    logo: '/flavordash-logo.svg',
+  },
+  {
     id: 'interactive-web-apps',
     title: 'Interactive Web Applications',
     type: 'UI Playground',

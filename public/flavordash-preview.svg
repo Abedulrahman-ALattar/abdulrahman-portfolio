@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="FlavorDash bilingual restaurant menu preview">
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5A524" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#E4572E" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.025" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="#0B0A08" />
+  <rect width="1200" height="675" fill="url(#glow)" />
+  <rect width="1200" height="675" fill="url(#grain)" />
+
+  <!-- Header -->
+  <g transform="translate(60 44)">
+    <rect width="44" height="44" rx="12" fill="#F5A524" fill-opacity="0.12" />
+    <path d="M22 7c4 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-7 4-10 0 3 1 5 3 6-1-5 0-9 2-12Z" fill="#F5A524" />
+    <path d="M22 20c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8Z" fill="#E4572E" />
+    <text x="60" y="31" fill="#F7F3EA" font-family="Arial, sans-serif" font-size="27" font-weight="700">FlavorDash</text>
+    <text x="60" y="49" fill="#8E877C" font-family="Arial, sans-serif" font-size="11" letter-spacing="2">AFTER-HOURS BISTRO</text>
+    <text x="1060" y="31" fill="#C9C1B4" font-family="Arial, sans-serif" font-size="15" text-anchor="end">قائمة مطعم رقمية</text>
+    <rect x="1080" y="9" width="60" height="28" rx="14" fill="#171511" stroke="#2A2620" />
+    <text x="1110" y="27" fill="#F5A524" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">EN / ع</text>
+  </g>
+
+  <!-- Search + filters -->
+  <g transform="translate(60 120)">
+    <rect width="600" height="46" rx="23" fill="#141210" stroke="#2A2620" />
+    <circle cx="25" cy="23" r="7" fill="none" stroke="#8E877C" stroke-width="2" />
+    <path d="M30 28l7 7" stroke="#8E877C" stroke-width="2" stroke-linecap="round" />
+    <text x="48" y="29" fill="#8E877C" font-family="Arial, sans-serif" font-size="14">Search dishes, diets, ingredients...</text>
+    <rect x="620" width="118" height="46" rx="23" fill="#F5A524" fill-opacity="0.12" stroke="#F5A524" stroke-opacity="0.4" />
+    <text x="679" y="29" fill="#F5A524" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Vegetarian</text>
+    <rect x="750" width="100" height="46" rx="23" fill="#141210" stroke="#2A2620" />
+    <text x="800" y="29" fill="#C9C1B4" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Spicy</text>
+  </g>
+
+  <!-- Dish cards -->
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(60 196)">
+      <rect width="190" height="250" rx="20" fill="#141210" stroke="#2A2620" />
+      <circle cx="95" cy="98" r="60" fill="#1E1B16" />
+      <circle cx="95" cy="98" r="46" fill="#2A2116" />
+      <path d="M62 104c6-22 20-34 33-34s27 12 33 34a33 33 0 0 1-66 0Z" fill="#E4572E" />
+      <path d="M66 96c8-14 18-20 29-20s21 6 29 20" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round" />
+      <text x="18" y="190" fill="#F7F3EA" font-size="15" font-weight="700">Smash Burger</text>
+      <text x="18" y="212" fill="#8E877C" font-size="11">Double patty · pickles</text>
+      <text x="18" y="234" fill="#F5A524" font-size="16" font-weight="700">$12.50</text>
+    </g>
+    <g transform="translate(270 196)">
+      <rect width="190" height="250" rx="20" fill="#141210" stroke="#2A2620" />
+      <circle cx="95" cy="98" r="60" fill="#1E1B16" />
+      <circle cx="95" cy="98" r="46" fill="#202419" />
+      <path d="M60 108c4-26 16-40 35-40s31 14 35 40a35 35 0 0 1-70 0Z" fill="#6E8B4B" />
+      <circle cx="84" cy="96" r="10" fill="#E4572E" />
+      <circle cx="108" cy="108" r="9" fill="#F5A524" />
+      <text x="18" y="190" fill="#F7F3EA" font-size="15" font-weight="700">Harvest Bowl</text>
+      <text x="18" y="212" fill="#8E877C" font-size="11">Greens · citrus dressing</text>
+      <text x="18" y="234" fill="#F5A524" font-size="16" font-weight="700">$10.00</text>
+    </g>
+    <g transform="translate(480 196)">
+      <rect width="190" height="250" rx="20" fill="#141210" stroke="#2A2620" />
+      <circle cx="95" cy="98" r="60" fill="#1E1B16" />
+      <circle cx="95" cy="98" r="46" fill="#2A1B16" />
+      <path d="M74 116V76h42v40a10 10 0 0 1-10 10H84a10 10 0 0 1-10-10Z" fill="#F5A524" fill-opacity="0.85" />
+      <path d="M116 84h9a11 11 0 0 1 0 22h-9" fill="none" stroke="#F5A524" stroke-width="5" />
+      <text x="18" y="190" fill="#F7F3EA" font-size="15" font-weight="700">Choco Shake</text>
+      <text x="18" y="212" fill="#8E877C" font-size="11">Dark cocoa · cold foam</text>
+      <text x="18" y="234" fill="#F5A524" font-size="16" font-weight="700">$6.50</text>
+    </g>
+  </g>
+
+  <!-- Cart panel -->
+  <g transform="translate(730 120)" font-family="Arial, sans-serif">
+    <rect width="410" height="440" rx="24" fill="#141210" stroke="#2A2620" />
+    <text x="28" y="48" fill="#F7F3EA" font-size="19" font-weight="700">Your cart</text>
+    <rect x="320" y="28" width="62" height="26" rx="13" fill="#F5A524" fill-opacity="0.14" />
+    <text x="351" y="46" fill="#F5A524" font-size="12" font-weight="700" text-anchor="middle">3 items</text>
+
+    <g transform="translate(28 72)">
+      <rect width="46" height="46" rx="12" fill="#E4572E" fill-opacity="0.18" />
+      <circle cx="23" cy="23" r="12" fill="#E4572E" />
+      <text x="62" y="20" fill="#F7F3EA" font-size="14">Smash Burger</text>
+      <text x="62" y="38" fill="#8E877C" font-size="11">Extra cheese · no onion</text>
+      <text x="352" y="29" fill="#C9C1B4" font-size="13" text-anchor="end">$12.50</text>
+    </g>
+    <g transform="translate(28 132)">
+      <rect width="46" height="46" rx="12" fill="#6E8B4B" fill-opacity="0.18" />
+      <circle cx="23" cy="23" r="12" fill="#6E8B4B" />
+      <text x="62" y="20" fill="#F7F3EA" font-size="14">Harvest Bowl</text>
+      <text x="62" y="38" fill="#8E877C" font-size="11">Dressing on the side</text>
+      <text x="352" y="29" fill="#C9C1B4" font-size="13" text-anchor="end">$10.00</text>
+    </g>
+    <g transform="translate(28 192)">
+      <rect width="46" height="46" rx="12" fill="#F5A524" fill-opacity="0.18" />
+      <circle cx="23" cy="23" r="12" fill="#F5A524" />
+      <text x="62" y="20" fill="#F7F3EA" font-size="14">Choco Shake</text>
+      <text x="62" y="38" fill="#8E877C" font-size="11">Oat milk</text>
+      <text x="352" y="29" fill="#C9C1B4" font-size="13" text-anchor="end">$6.50</text>
+    </g>
+
+    <path d="M28 262h354" stroke="#2A2620" />
+    <text x="28" y="294" fill="#8E877C" font-size="12">Promo code</text>
+    <rect x="28" y="306" width="150" height="36" rx="10" fill="#0B0A08" stroke="#2A2620" />
+    <text x="44" y="330" fill="#C9C1B4" font-size="13">DASH10</text>
+    <rect x="188" y="306" width="86" height="36" rx="10" fill="#F5A524" fill-opacity="0.14" stroke="#F5A524" stroke-opacity="0.4" />
+    <text x="231" y="330" fill="#F5A524" font-size="12" font-weight="700" text-anchor="middle">Apply</text>
+    <rect x="290" y="306" width="92" height="36" rx="10" fill="#141B12" stroke="#6E8B4B" stroke-opacity="0.5" />
+    <text x="336" y="330" fill="#9FBF72" font-size="11" font-weight="700" text-anchor="middle">FREESHIP</text>
+
+    <path d="M28 370h354" stroke="#2A2620" />
+    <text x="28" y="400" fill="#8E877C" font-size="13">Subtotal</text>
+    <text x="382" y="400" fill="#C9C1B4" font-size="13" text-anchor="end">$29.00</text>
+    <text x="28" y="424" fill="#E4572E" font-size="13">Discount (DASH10)</text>
+    <text x="382" y="424" fill="#E4572E" font-size="13" text-anchor="end">-$2.90</text>
+
+  </g>
+
+  <!-- Bottom summary bar -->
+  <g transform="translate(60 476)" font-family="Arial, sans-serif">
+    <rect width="600" height="72" rx="18" fill="#141210" stroke="#2A2620" />
+    <text x="24" y="31" fill="#8E877C" font-size="12">TOTAL</text>
+    <text x="24" y="56" fill="#F5A524" font-size="22" font-weight="700">$26.10</text>
+    <text x="290" y="56" fill="#8E877C" font-size="12">Free delivery unlocked</text>
+    <rect x="440" y="18" width="136" height="36" rx="18" fill="#F5A524" />
+    <text x="508" y="41" fill="#0B0A08" font-size="13" font-weight="700" text-anchor="middle">Checkout</text>
+  </g>
+</svg>
