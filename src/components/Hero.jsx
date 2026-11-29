@@ -14,8 +14,10 @@ import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing, primaryButton, secondaryButton } from '../ui.js';
 import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx';
 
-const ORBIT_PROJECT_IDS = new Set(['masahati', 'flavordash']);
-const orbitProjects = PROJECTS.filter((project) => ORBIT_PROJECT_IDS.has(project.id));
+const ORBIT_PROJECT_IDS = [...new Set(['masahati', 'flavordash'])];
+const orbitProjects = ORBIT_PROJECT_IDS.map((id) => PROJECTS.find((project) => project.id === id)).filter(
+  Boolean,
+);
 const ORBIT_FALLBACK_ICONS = {
   masahati: LayoutDashboard,
   flavordash: UtensilsCrossed,
@@ -44,15 +46,29 @@ function OrbitLogo({ project }) {
   return <FallbackIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-cyan-300" />;
 }
 
+function projectHash(id) {
+  return `#project-${id}`;
+}
+
 function goToProject(event, id) {
   event.preventDefault();
 
+  const hash = projectHash(id);
   const target = document.getElementById(`project-${id}`);
   if (!target) return;
 
+  // Assigning location.hash keeps the URL, :target styling, and hashchange
+  // listeners in sync for every badge instead of leaving a stale project active.
+  if (window.location.hash !== hash) {
+    window.location.hash = hash;
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach((card) => {
+    card.classList.toggle('is-project-active', card === target);
+  });
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-  window.history.replaceState(null, '', `#project-${id}`);
   target.focus({ preventScroll: true });
 }
 
@@ -101,7 +117,7 @@ export default function Hero() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-1.5 rounded-full border border-dashed border-cyan-400/25 bg-[radial-gradient(circle,rgba(34,211,238,0.06),transparent_70%)]"
+              className="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-cyan-400/25 bg-[radial-gradient(circle,rgba(34,211,238,0.06),transparent_70%)]"
             ></div>
 
             <div className="orbit-rotor absolute inset-0 z-20">
@@ -117,7 +133,7 @@ export default function Hero() {
                     }`}
                   >
                     <a
-                      href={`#project-${project.id}`}
+                      href={projectHash(project.id)}
                       onClick={(event) => goToProject(event, project.id)}
                       aria-label={t('hero.orbit.project', { name })}
                       title={fullName}
@@ -131,7 +147,7 @@ export default function Hero() {
               })}
             </div>
 
-            <div className="relative z-10 flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-full border-2 border-cyan-400/50 bg-linear-to-br from-cyan-400/20 to-indigo-500/20 shadow-[0_0_24px_rgba(34,211,238,0.25)] ring-4 ring-slate-950">
+            <div className="pointer-events-none relative z-10 flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-full border-2 border-cyan-400/50 bg-linear-to-br from-cyan-400/20 to-indigo-500/20 shadow-[0_0_24px_rgba(34,211,238,0.25)] ring-4 ring-slate-950">
               {photoFailed ? (
                 <span aria-hidden="true" className="text-xl font-extrabold text-cyan-300">
                   {PROFILE.initials}

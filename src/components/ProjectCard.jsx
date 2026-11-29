@@ -9,6 +9,7 @@ export default function ProjectCard({ project }) {
   return (
     <article
       id={`project-${project.id}`}
+      data-project-card=""
       tabIndex={-1}
       className="group flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 transition-all duration-300 hover:border-cyan-500/40 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:ring-offset-2 focus:ring-offset-slate-950 target:border-cyan-500/60"
     >
