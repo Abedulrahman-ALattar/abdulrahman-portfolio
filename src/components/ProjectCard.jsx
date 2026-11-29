@@ -13,14 +13,14 @@ export default function ProjectCard({ project }) {
       tabIndex={-1}
       className="group flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 transition-all duration-300 hover:border-cyan-500/40 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:ring-offset-2 focus:ring-offset-slate-950 target:border-cyan-500/60"
     >
-      <div className="relative aspect-video overflow-hidden bg-slate-950">
+      <div className="relative aspect-[2/1] overflow-hidden bg-slate-950">
         {project.image ? (
           <img
             src={project.image}
             alt={`${project.title} ${t('projects.screenshotAlt')}`}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
+            className="absolute inset-0 h-full w-full object-cover object-top opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
