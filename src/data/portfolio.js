@@ -78,8 +78,8 @@ export const PROJECTS = [
     // Repository link points to the public profile; no live demo URL is published yet.
     liveUrl: null,
     githubUrl: 'https://github.com/Abdalrhman-Attar',
-    image: '/flavordash-preview.svg',
-    logo: '/flavordash-logo.svg',
+    image: '/flavordash-preview.png',
+    logo: '/flavordash-logo.png',
   },
   {
     id: 'interactive-web-apps',
