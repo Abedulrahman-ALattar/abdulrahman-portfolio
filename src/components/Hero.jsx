@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Briefcase, Mail, MapPin, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  LayoutDashboard,
+  Mail,
+  MapPin,
+  Sparkles,
+  UtensilsCrossed,
+} from 'lucide-react';
 import { CONTACT, PROFILE, PROJECTS } from '../data/portfolio.js';
 import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing, primaryButton, secondaryButton } from '../ui.js';
@@ -7,6 +16,33 @@ import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx';
 
 const ORBIT_PROJECT_IDS = new Set(['masahati', 'flavordash']);
 const orbitProjects = PROJECTS.filter((project) => ORBIT_PROJECT_IDS.has(project.id));
+const ORBIT_FALLBACK_ICONS = {
+  masahati: LayoutDashboard,
+  flavordash: UtensilsCrossed,
+};
+
+function shortProjectName(title) {
+  return title.split('—')[0].trim();
+}
+
+function OrbitLogo({ project }) {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const FallbackIcon = ORBIT_FALLBACK_ICONS[project.id] ?? Sparkles;
+
+  if (project.logo && !logoFailed) {
+    return (
+      <img
+        src={project.logo}
+        alt=""
+        aria-hidden="true"
+        onError={() => setLogoFailed(true)}
+        className="h-4 w-4 shrink-0 object-contain"
+      />
+    );
+  }
+
+  return <FallbackIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-cyan-300" />;
+}
 
 function goToProject(event, id) {
   event.preventDefault();
@@ -59,7 +95,7 @@ export default function Hero() {
       <div className="w-full max-w-sm">
         <div className="space-y-5 rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-xl shadow-slate-950/30">
           <div
-            className="orbit-scene relative mx-auto flex h-[148px] w-[148px] items-center justify-center"
+            className="orbit-scene relative mx-auto flex h-[180px] w-[180px] items-center justify-center"
             role="group"
             aria-label={t('hero.orbit.label')}
           >
@@ -69,31 +105,35 @@ export default function Hero() {
             ></div>
 
             <div className="orbit-rotor absolute inset-0">
-              {orbitProjects.map((project, index) => (
-                <div
-                  key={project.id}
-                  className={`absolute inset-2 flex ${
-                    index % 2 === 0 ? 'items-start justify-center' : 'items-end justify-center'
-                  }`}
-                >
-                  <a
-                    href={`#project-${project.id}`}
-                    onClick={(event) => goToProject(event, project.id)}
-                    aria-label={t('hero.orbit.project', {
-                      name: t(`projects.items.${project.id}.title`),
-                    })}
-                    className={`orbit-node group/node relative flex h-7 w-7 items-center justify-center rounded-full border border-cyan-400/40 bg-slate-950/90 text-[10px] font-bold text-cyan-300 shadow-lg shadow-cyan-500/20 transition-colors hover:border-cyan-300 hover:text-cyan-200 ${focusRing}`}
+              {orbitProjects.map((project, index) => {
+                const fullName = t(`projects.items.${project.id}.title`);
+                const name = shortProjectName(fullName);
+
+                return (
+                  <div
+                    key={project.id}
+                    className={`absolute inset-2 flex ${
+                      index % 2 === 0 ? 'items-start justify-center' : 'items-end justify-center'
+                    }`}
                   >
-                    <span aria-hidden="true">{project.title.charAt(0)}</span>
-                    <span
-                      role="tooltip"
-                      className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-40 -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] font-medium text-slate-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover/node:opacity-100 group-focus/node:opacity-100"
+                    <a
+                      href={`#project-${project.id}`}
+                      onClick={(event) => goToProject(event, project.id)}
+                      aria-label={t('hero.orbit.project', { name })}
+                      className={`orbit-node group/node relative inline-flex max-w-32 items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/95 px-2 py-1 text-[11px] font-semibold text-slate-200 shadow-lg shadow-cyan-500/20 backdrop-blur transition-colors hover:border-cyan-300 hover:text-cyan-100 ${focusRing}`}
                     >
-                      {t(`projects.items.${project.id}.title`)}
-                    </span>
-                  </a>
-                </div>
-              ))}
+                      <OrbitLogo project={project} />
+                      <span className="truncate">{name}</span>
+                      <span
+                        role="tooltip"
+                        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-40 -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] font-medium text-slate-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover/node:opacity-100 group-focus/node:opacity-100"
+                      >
+                        {fullName}
+                      </span>
+                    </a>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="relative z-10 flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-full border-2 border-cyan-400/50 bg-linear-to-br from-cyan-400/20 to-indigo-500/20 shadow-[0_0_24px_rgba(34,211,238,0.25)] ring-4 ring-slate-950">
