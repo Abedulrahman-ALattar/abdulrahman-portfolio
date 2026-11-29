@@ -1,11 +1,28 @@
+import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Briefcase, Mail, MapPin, Sparkles } from 'lucide-react';
-import { CONTACT, PROFILE } from '../data/portfolio.js';
+import { CONTACT, PROFILE, PROJECTS } from '../data/portfolio.js';
 import { useLanguage } from '../i18n/useLanguage.js';
 import { focusRing, primaryButton, secondaryButton } from '../ui.js';
 import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx';
 
+const ORBIT_PROJECT_IDS = new Set(['masahati', 'flavordash']);
+const orbitProjects = PROJECTS.filter((project) => ORBIT_PROJECT_IDS.has(project.id));
+
+function goToProject(event, id) {
+  event.preventDefault();
+
+  const target = document.getElementById(`project-${id}`);
+  if (!target) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  window.history.replaceState(null, '', `#project-${id}`);
+  target.focus({ preventScroll: true });
+}
+
 export default function Hero() {
   const { strings, t } = useLanguage();
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <section
@@ -41,14 +58,63 @@ export default function Hero() {
       {/* Developer highlight card */}
       <div className="w-full max-w-sm">
         <div className="space-y-5 rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-xl shadow-slate-950/30">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-400 to-indigo-500 text-lg font-extrabold text-slate-950">
-              {PROFILE.initials}
+          <div
+            className="orbit-scene relative mx-auto flex h-[148px] w-[148px] items-center justify-center"
+            role="group"
+            aria-label={t('hero.orbit.label')}
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-1.5 rounded-full border border-dashed border-cyan-400/25 bg-[radial-gradient(circle,rgba(34,211,238,0.06),transparent_70%)]"
+            ></div>
+
+            <div className="orbit-rotor absolute inset-0">
+              {orbitProjects.map((project, index) => (
+                <div
+                  key={project.id}
+                  className={`absolute inset-2 flex ${
+                    index % 2 === 0 ? 'items-start justify-center' : 'items-end justify-center'
+                  }`}
+                >
+                  <a
+                    href={`#project-${project.id}`}
+                    onClick={(event) => goToProject(event, project.id)}
+                    aria-label={t('hero.orbit.project', {
+                      name: t(`projects.items.${project.id}.title`),
+                    })}
+                    className={`orbit-node group/node relative flex h-7 w-7 items-center justify-center rounded-full border border-cyan-400/40 bg-slate-950/90 text-[10px] font-bold text-cyan-300 shadow-lg shadow-cyan-500/20 transition-colors hover:border-cyan-300 hover:text-cyan-200 ${focusRing}`}
+                  >
+                    <span aria-hidden="true">{project.title.charAt(0)}</span>
+                    <span
+                      role="tooltip"
+                      className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-40 -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] font-medium text-slate-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover/node:opacity-100 group-focus/node:opacity-100"
+                    >
+                      {t(`projects.items.${project.id}.title`)}
+                    </span>
+                  </a>
+                </div>
+              ))}
             </div>
-            <div className="min-w-0">
-              <div className="truncate font-bold text-slate-100">{strings.profile.name}</div>
-              <div className="text-sm text-slate-400">{t('profile.role')}</div>
+
+            <div className="relative z-10 flex h-[84px] w-[84px] items-center justify-center overflow-hidden rounded-full border-2 border-cyan-400/50 bg-linear-to-br from-cyan-400/20 to-indigo-500/20 shadow-[0_0_24px_rgba(34,211,238,0.25)] ring-4 ring-slate-950">
+              {photoFailed ? (
+                <span aria-hidden="true" className="text-xl font-extrabold text-cyan-300">
+                  {PROFILE.initials}
+                </span>
+              ) : (
+                <img
+                  src="/abed.png"
+                  alt={t('profile.photoAlt')}
+                  onError={() => setPhotoFailed(true)}
+                  className="h-full w-full object-cover object-top"
+                />
+              )}
             </div>
+          </div>
+
+          <div className="text-center">
+            <div className="truncate font-bold text-slate-100">{strings.profile.name}</div>
+            <div className="text-sm text-slate-400">{t('profile.role')}</div>
           </div>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400">

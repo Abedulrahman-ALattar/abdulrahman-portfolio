@@ -23,9 +23,14 @@ export const translations = {
         'Front-End Software Engineer based in Gaza, Palestine, specializing in building modern, performant, and user-centric web applications with React and Tailwind CSS.',
       contactMe: 'Contact Me',
       viewProjects: 'View Projects',
+      orbit: {
+        label: 'Featured projects orbit',
+        project: 'Go to {name} project',
+      },
     },
     profile: {
       name: 'Abdulrahman Elattar',
+      photoAlt: 'Abdulrahman Elattar profile photo',
       role: 'Front-End Software Engineer',
       specialties: 'React & Tailwind CSS',
       location: 'Gaza — Palestine',
@@ -153,9 +158,14 @@ export const translations = {
         'مهندس برمجيات واجهات أمامية مقيم في غزة، فلسطين، متخصص في بناء تطبيقات ويب حديثة وسريعة تركز على تجربة المستخدم باستخدام React و Tailwind CSS.',
       contactMe: 'تواصل معي',
       viewProjects: 'عرض المشاريع',
+      orbit: {
+        label: 'مدار المشاريع المميزة',
+        project: 'انتقل إلى مشروع {name}',
+      },
     },
     profile: {
       name: 'عبد الرحمن العطار',
+      photoAlt: 'صورة عبد الرحمن العطار الشخصية',
       role: 'مهندس برمجيات واجهات أمامية',
       specialties: 'React و Tailwind CSS',
       location: 'غزة — فلسطين',

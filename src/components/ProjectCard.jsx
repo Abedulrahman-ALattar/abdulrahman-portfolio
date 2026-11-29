@@ -7,7 +7,11 @@ export default function ProjectCard({ project }) {
   const { t } = useLanguage();
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 transition-all duration-300 hover:border-cyan-500/40">
+    <article
+      id={`project-${project.id}`}
+      tabIndex={-1}
+      className="group flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 transition-all duration-300 hover:border-cyan-500/40 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:ring-offset-2 focus:ring-offset-slate-950 target:border-cyan-500/60"
+    >
       <div className="relative aspect-video overflow-hidden bg-slate-950">
         {project.image ? (
           <img

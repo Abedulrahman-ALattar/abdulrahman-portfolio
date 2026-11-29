@@ -11,3 +11,43 @@ html {
     scroll-behavior: auto;
   }
 }
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-rotor {
+  animation: orbit-spin 30s linear infinite;
+}
+
+.orbit-node {
+  animation: orbit-counter-spin 30s linear infinite;
+}
+
+.orbit-scene:hover .orbit-rotor,
+.orbit-scene:hover .orbit-node,
+.orbit-scene:focus-within .orbit-rotor,
+.orbit-scene:focus-within .orbit-node {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-rotor,
+  .orbit-node {
+    animation: none;
+  }
+}
