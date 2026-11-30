@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { CONTACT, PROFILE, PROJECTS } from '../data/portfolio.js';
 import { useLanguage } from '../i18n/useLanguage.js';
+import { projectAnchorId, projectHash } from '../projectLinks.js';
 import { focusRing, primaryButton, secondaryButton } from '../ui.js';
 import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx';
 
@@ -46,15 +47,11 @@ function OrbitLogo({ project }) {
   return <FallbackIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-cyan-300" />;
 }
 
-function projectHash(id) {
-  return `#project-${id}`;
-}
-
 function goToProject(event, id) {
   event.preventDefault();
 
   const hash = projectHash(id);
-  const target = document.getElementById(`project-${id}`);
+  const target = document.getElementById(projectAnchorId(id));
   if (!target) return;
 
   // Assigning location.hash keeps the URL, :target styling, and hashchange
@@ -120,7 +117,7 @@ export default function Hero() {
               className="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-cyan-400/25 bg-[radial-gradient(circle,rgba(34,211,238,0.06),transparent_70%)]"
             ></div>
 
-            <div className="orbit-rotor absolute inset-0 z-20">
+            <div className="orbit-rotor pointer-events-none absolute inset-0 z-20">
               {orbitProjects.map((project, index) => {
                 const fullName = t(`projects.items.${project.id}.title`);
                 const name = shortProjectName(fullName);
@@ -128,7 +125,7 @@ export default function Hero() {
                 return (
                   <div
                     key={project.id}
-                    className={`absolute inset-2 flex ${
+                    className={`pointer-events-none absolute inset-2 flex ${
                       index % 2 === 0 ? 'items-start justify-center' : 'items-end justify-center'
                     }`}
                   >
@@ -137,7 +134,7 @@ export default function Hero() {
                       onClick={(event) => goToProject(event, project.id)}
                       aria-label={t('hero.orbit.project', { name })}
                       title={fullName}
-                      className={`orbit-node relative inline-flex max-w-32 items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/95 px-2 py-1 text-[11px] font-semibold text-slate-200 shadow-lg shadow-cyan-500/20 backdrop-blur transition-colors hover:border-cyan-300 hover:text-cyan-100 ${focusRing}`}
+                      className={`orbit-node pointer-events-auto relative z-30 inline-flex max-w-32 items-center gap-1.5 rounded-full border border-cyan-400/40 bg-slate-950/95 px-2 py-1 text-[11px] font-semibold text-slate-200 shadow-lg shadow-cyan-500/20 backdrop-blur transition-colors hover:border-cyan-300 hover:text-cyan-100 ${focusRing}`}
                     >
                       <OrbitLogo project={project} />
                       <span className="truncate">{name}</span>
