@@ -94,11 +94,11 @@ export const translations = {
             'A responsive, Arabic-first (RTL) coworking space booking platform and admin dashboard, featuring real-time slot reservations and role-based management.',
         },
         flavordash: {
-          title: 'FlavorDash — Digital Restaurant Menu & Ordering App',
+          title: 'FlavorDash',
           type: 'Web App · Ordering',
           role: 'Front-End Developer',
           description:
-            'Interactive bilingual (EN/AR & RTL) digital restaurant menu and shopping cart web application featuring custom SVG food illustrations, real-time search and dietary/spice filters, a stateful cart reducer with promo codes (`DASH10`, `FREESHIP`), per-item customization notes, order history with one-click reorder, and `localStorage` persistence.',
+            'A responsive, bilingual (EN/AR) digital restaurant menu and ordering app featuring real-time search, dietary filters, promo codes, and a stateful shopping cart.',
         },
         'interactive-web-apps': {
           title: 'Interactive Web Applications',
@@ -229,11 +229,11 @@ export const translations = {
             'منصة لحجز مساحات العمل المشترك، متجاوبة وتدعم العربية أولًا (RTL)، مع لوحة تحكم إدارية، وتتميز بحجوزات فورية في الوقت الفعلي وإدارة قائمة على الأدوار.',
         },
         flavordash: {
-          title: 'FlavorDash — قائمة طعام رقمية ونظام طلبات تفاعلي',
+          title: 'فليفور داش (FlavorDash)',
           type: 'تطبيق ويب · طلبات',
           role: 'مطوّر واجهات أمامية',
           description:
-            'تطبيق ويب تفاعلي ثنائي اللغة (عربي/إنجليزي مع دعم RTL) لقائمة مطعم رقمية وسلة مشتريات متكاملة، يضم رسومات أطباق مخصصة بصيغة SVG، وبحثاً فورياً وفلاتر غذائية، وسلة ذكية تدعم أكواد الخصم وملاحظات كل صنف وسجل الطلبات السابق مع الحفظ المحلي.',
+            'تطبيق ويب تفاعلي لقائمة مطعم رقمية ونظام طلبات يدعم البحث الفوري، الفلاتر الغذائية، أكواد الخصم، وسلة تسوق متكاملة باللغتين العربية والإنجليزية.',
         },
         'interactive-web-apps': {
           title: 'تطبيقات ويب تفاعلية',

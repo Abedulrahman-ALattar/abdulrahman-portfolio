@@ -69,15 +69,15 @@ export const PROJECTS = [
   },
   {
     id: 'flavordash',
-    title: 'FlavorDash — Digital Restaurant Menu & Ordering App',
+    title: 'FlavorDash',
     type: 'Web App · Ordering',
     role: 'Front-End Developer',
     description:
-      'Interactive bilingual (EN/AR & RTL) digital restaurant menu and shopping cart web application featuring custom SVG food illustrations, real-time search and dietary/spice filters, a stateful cart reducer with promo codes (`DASH10`, `FREESHIP`), per-item customization notes, order history with one-click reorder, and `localStorage` persistence.',
-    stack: ['React', 'Tailwind CSS', 'Vite', 'JavaScript (ES6+)', 'RTL / i18n', 'LocalStorage'],
-    // Repository link points to the public profile; no live demo URL is published yet.
-    liveUrl: null,
-    githubUrl: 'https://github.com/Abdalrhman-Attar',
+      'A responsive, bilingual (EN/AR) digital restaurant menu and ordering app featuring real-time search, dietary filters, promo codes, and a stateful shopping cart.',
+    stack: ['React', 'Tailwind CSS', 'Vite', 'RTL / i18n'],
+    // Live Demo is the single CTA, matching the Masahati card.
+    liveUrl: 'https://flavordash-coral.vercel.app',
+    githubUrl: null,
     image: '/flavordash-preview.png',
     logo: '/flavordash-logo.png',
   },
